@@ -37,7 +37,7 @@ function App() {
       <>
         <AppBar position="fixed" color="primary">
           <Toolbar sx={{ justifyContent: "space-between", alignItems: "center" }}>
-            <Typography variant="h6">Company Name</Typography>
+            <Typography variant="h6" sx={{ fontWeight: "bold" }}>Revature</Typography>
 
             <Box sx={{ display: "flex", alignItems: "center", gap: 2 }}>
               {isLogged ? (

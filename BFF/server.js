@@ -239,36 +239,7 @@ app.post("/api/incidents", async (req, res) => {
 });
 
 
-// app.put("/api/incidents/:sys_id", async (req, res) => {
-//   const sid = req.cookies.sid;
-//   const session = tokenStore.get(sid);
-//   if (!session || !session.access_token)
-//     return res.status(401).send("Not authenticated");
- 
-//   const { sys_id } = req.params;
-//   const { impact, urgency, short_description } = req.body;
- 
-//   try {
-//     const r = await axios.patch(`${SN_INTANCE}/api/now/table/incident/${sys_id}`,
-//       {
-//         impact,
-//         urgency,
-//         short_description,
-//       },
-//       { headers: { Authorization: `Bearer ${session.access_token}` } }
-//     );
- 
-//     res.json({
-//       message: "Incident updated successfully",
-//       result: r.data.result,
-//     });
-//   } catch (e) {
-//     console.error("Update failed:", e.response?.data || e.message);
-//     res
-//       .status(e.response?.status || 500)
-//       .send(e.response?.data?.error?.message || "Failed to update incident");
-//   }
-// });
+
 app.put("/api/incidents/:sys_id", async (req, res) => {
   const sid = req.cookies.sid;
   const session = tokenStore.get(sid);
@@ -279,12 +250,12 @@ app.put("/api/incidents/:sys_id", async (req, res) => {
   const { sys_id } = req.params;
   const { impact, urgency, short_description, status } = req.body;
  
-  // Map status to state for ServiceNow API
+  
   const payload = {
     impact,
     urgency,
     short_description,
-    state: status  // ServiceNow uses 'state' not 'status'
+    state: status  
   };
  
   try {
@@ -304,7 +275,7 @@ app.put("/api/incidents/:sys_id", async (req, res) => {
       result: r.data.result,
     });
   } catch (e) {
-    // Handle token refresh on 401 error
+   
     if (e.response?.status === 401 && session.refresh_token) {
       try {
         const data = {
@@ -319,7 +290,7 @@ app.put("/api/incidents/:sys_id", async (req, res) => {
  
         tokenStore.set(sid, { ...session, ...refresh.data });
  
-        // Retry PATCH request with new token
+        
         const r2 = await axios.patch(
           `${SN_INTANCE}/api/now/table/incident/${sys_id}`,
           payload,
